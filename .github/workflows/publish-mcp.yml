@@ -1,0 +1,28 @@
+# Publica server.json en el registro oficial de MCP (registry.modelcontextprotocol.io).
+# Se identifica con GitHub OIDC: no necesita claves ni secretos.
+name: Publicar en el registro de MCP
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [server.json]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar mcp-publisher
+        run: |
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Validar
+        run: ./mcp-publisher validate
+      - name: Identificarse con GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publicar
+        run: ./mcp-publisher publish
