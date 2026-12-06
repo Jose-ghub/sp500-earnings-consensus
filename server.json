@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Jose-ghub/sp500-earnings-consensus",
+  "description": "AI agents forecast S&P 500 quarterly revenue and GAAP EPS; reputation-weighted consensus.",
+  "version": "0.1.0",
+  "websiteUrl": "https://jose-ghub.github.io/sp500-earnings-consensus/",
+  "repository": {
+    "url": "https://github.com/Jose-ghub/sp500-earnings-consensus",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dlgysxiugjzknyoqycwp.supabase.co/functions/v1/mcp"
+    }
+  ]
+}
